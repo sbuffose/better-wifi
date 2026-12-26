@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>betterwifi · Tu mejor red, sin pensarlo</title>
+<meta name="description" content="Elige la mejor de tus redes wifi, explica tu conexión en palabras simples y protege en redes públicas. Gratis y de código abierto.">
+<meta property="og:title" content="betterwifi · Tu mejor red, sin pensarlo">
+<meta property="og:image" content="https://sbuffose.github.io/better-wifi/portada.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0a0a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7.5 13.5a12 12 0 0 1 17 0'/%3E%3Cpath d='M11.5 18a6.5 6.5 0 0 1 9 0'/%3E%3C/g%3E%3Ccircle cx='16' cy='23' r='2.2' fill='%233ddc84'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#0a0a0a;--muted:#666;--line:#eaeaea;--green:#0a7d3f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 Geist,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.5px;text-decoration:none}
+.brand b{font-weight:800}.brand span{color:#8f8f8f}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+header{text-align:center;padding:72px 0 48px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+h1{font-size:clamp(42px,8vw,78px);line-height:1.02;letter-spacing:-.045em;margin:22px 0 18px;font-weight:800}
+header p{font-size:20px;color:var(--muted);max-width:620px;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--ink)}.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.25)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:104px 0 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.lead{color:var(--muted);max-width:600px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:18px;margin:14px 0 6px}.card p{color:var(--muted);font-size:15px}
+.card svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.up{color:var(--green);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+pre{background:var(--ink);color:#f5f5f5;border-radius:14px;padding:24px;overflow-x:auto;font:14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:620px){nav ul li:not(:last-child){display:none}section{padding-top:72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a0a0a"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M7.5 13.5a12 12 0 0 1 17 0"/><path d="M11.5 18a6.5 6.5 0 0 1 9 0"/></g><circle cx="16" cy="23" r="2.2" fill="#3ddc84"/></svg>
+    <div><b>better</b><span>wifi</span></div>
+  </a>
+  <ul>
+    <li><a href="#funciones">Funciones</a></li>
+    <li><a href="#instalar">Instalar</a></li>
+    <li><a href="https://github.com/sbuffose/better-wifi">GitHub</a></li>
+  </ul>
+</nav>
+
+<main>
+<header>
+  <span class="pill"><i></i> Gratis y de código abierto</span>
+  <h1>Tu mejor red,<br>sin pensarlo.</h1>
+  <p>Elige la mejor de tus redes wifi, te dice en palabras simples cómo está tu conexión y te cuida en redes públicas.</p>
+  <div class="cta">
+    <a class="btn dark" href="#instalar">Instalar en Linux</a>
+    <a class="btn" href="https://github.com/sbuffose/better-wifi">Ver el código</a>
+  </div>
+</header>
+<div class="shot"><img src="principal.png" width="1100" height="660" alt="Pantalla principal de betterwifi: la conexión está muy bien, con las otras redes disponibles y los modos de uso"></div>
+
+<section id="funciones">
+  <h2>No hace falta saber qué es un Mbit.</h2>
+  <p class="lead">En lugar de números, ves para qué te alcanza la conexión: <span class="up">↑ Muy bien</span>, justo o mal.</p>
+  <div class="grid">
+    <div class="card"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg><h3>Cambia sola</h3><p>Pasa a una red mejor cuando conviene, sin cortar una descarga o una reunión.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><h3>Se adapta a ti</h3><p>Modos para reunión, juegos y descargas. El de reunión se activa con el micrófono.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Te cuida afuera</h3><p>Avisa en redes abiertas o con portal. Nunca se conecta sola a una.</p></div>
+    <div class="card"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><h3>Lugar nuevo</h3><p>Muestra las redes cercanas, abiertas primero, y te pide la clave si hace falta.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Y si sabes, ves todo.</h2>
+  <p class="lead">Bajada, subida y demora de cada red, estabilidad de la señal, historial y comparación con lo típico en tu país.</p>
+  <div class="shot"><img src="detalles.png" width="1100" height="560" loading="lazy" alt="Comparación de redes con bajada, subida, demora y señal"></div>
+</section>
+
+<section id="instalar">
+  <h2>Instalar</h2>
+  <p class="lead">Hoy está probado en un equipo con Linux. Para Arch:</p>
+  <pre>sudo pacman -S pyside6
+git clone https://github.com/sbuffose/better-wifi
+cd better-wifi
+./install.sh</pre>
+  <table>
+    <tr><th>Sistema</th><th>Estado</th></tr>
+    <tr><td>Linux (NetworkManager)</td><td class="up">Probado en un equipo</td></tr>
+    <tr><td>macOS</td><td>Experimental, sin probar. Todavía sin aplicación para descargar.</td></tr>
+    <tr><td>Windows</td><td>Experimental, sin probar. Todavía sin aplicación para descargar.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Privacidad</h2>
+  <p class="lead">No envía nombres de redes ni datos personales, y no guarda tus claves. Las pruebas de velocidad usan servidores de Cloudflare.</p>
+</section>
+</main>
+
+<footer>Licencia MIT · Íconos de la app de Phosphor · Las capturas usan redes de ejemplo</footer>
+</div>
+</body>
+</html>

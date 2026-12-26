@@ -44,7 +44,7 @@ config.save_state(state)
 ui.System = Demo
 app = QtWidgets.QApplication([])
 window = ui.Window()
-window.resize(1100, 780)
+window.resize(1100, 660)
 window.show()
 
 
@@ -60,6 +60,7 @@ def shoot(_):
     window.grab().save(str(DOCS / "principal.png"))
     window.pages.setCurrentIndex(1)
     window.tabs.setCurrentIndex(1)
+    window.resize(1100, 560)
     pump()
     window.grab().save(str(DOCS / "detalles.png"))
     app.quit()
