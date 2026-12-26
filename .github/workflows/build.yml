@@ -1,0 +1,52 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install . pyinstaller
+      - run: python -m unittest discover -s tests
+      - name: Abrir la app
+        if: runner.os != 'Linux'
+        run: python packaging/smoke.py
+      - name: Empaquetar
+        if: runner.os != 'Linux'
+        run: pyinstaller packaging/better-wifi.spec
+      - name: Comprimir (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/better-wifi.app better-wifi-macos.zip
+      - name: Comprimir (Windows)
+        if: runner.os == 'Windows'
+        run: Compress-Archive -Path dist/better-wifi -DestinationPath better-wifi-windows.zip
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'Linux'
+        with:
+          name: better-wifi-${{ runner.os }}
+          path: better-wifi-*.zip
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" *.zip --repo "$GITHUB_REPOSITORY" --prerelease --title "$GITHUB_REF_NAME" --notes "Versión experimental. Las aplicaciones no están firmadas."
+        env:
+          GH_TOKEN: ${{ github.token }}
