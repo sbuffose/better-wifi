@@ -22,10 +22,15 @@ hardens public networks. The interface is currently in Spanish only.*
     git clone https://github.com/sbuffose/better-wifi && cd better-wifi
     ./install.sh               # ./install.sh quitar para desinstalar
 
-**Windows y macOS:** descarga el .zip de [Releases](https://github.com/sbuffose/better-wifi/releases).
-Las aplicaciones no están firmadas, así que el sistema avisará que no conoce al autor. En macOS
-hay que permitir el acceso a la ubicación para que se vean los nombres de las redes; en Windows 11
-puede hacer falta activar la ubicación.
+**Windows y macOS:** todavía no hay aplicaciones para descargar. Se puede probar desde el
+código con Python 3.11 o posterior:
+
+    git clone https://github.com/sbuffose/better-wifi && cd better-wifi
+    pip install .
+    better-wifi interfaz
+
+En macOS los nombres de las redes requieren permiso de ubicación, que al ejecutar desde el
+código puede no concederse. En Windows 11 puede hacer falta activar la ubicación.
 
 ## Qué hace
 
