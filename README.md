@@ -1,10 +1,35 @@
-# better-wifi
+<p align="center">
+  <img src="docs/portada.png" alt="betterwifi: tu mejor red, sin pensarlo" width="100%">
+</p>
 
-Elige entre tus redes wifi guardadas la que más conviene, explica cómo está tu conexión en
-palabras simples y protege en redes públicas.
+<p align="center">
+  <b>Elige la mejor de tus redes wifi, te explica tu conexión en palabras simples<br>
+  y te protege en redes públicas.</b><br>
+  <i>Picks your best Wi-Fi network and explains it in plain words. Spanish interface for now.</i>
+</p>
 
-*Picks the best of your saved Wi-Fi networks, explains your connection in plain words and
-hardens public networks. The interface is currently in Spanish only.*
+<p align="center">
+  <img src="https://img.shields.io/badge/licencia-MIT-0a0a0a" alt="Licencia MIT">
+  <img src="https://img.shields.io/badge/Linux-probado-0a7d3f" alt="Linux: probado">
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows-experimental-b45309" alt="macOS y Windows: experimental">
+</p>
+
+<p align="center">
+  <img src="docs/principal.png" alt="Pantalla principal: estado, otras redes y modos" width="80%">
+</p>
+
+| 🙂 Sin tecnicismos | 🔀 Automático | 🛡️ Redes públicas |
+|---|---|---|
+| Videollamadas, películas, juegos y descargas: "Muy bien", "Justo" o "Mal" | Cambia de red cuando conviene, sin cortar descargas ni reuniones | Avisa y evita que se vuelvan a conectar solas (en Linux y Windows) |
+
+<details>
+<summary><b>Ver los detalles avanzados</b></summary>
+<p align="center">
+  <img src="docs/detalles.png" alt="Comparación de redes con bajada, subida y demora" width="80%">
+</p>
+</details>
+
+<sub>Las capturas usan redes de ejemplo.</sub>
 
 ## Estado
 
