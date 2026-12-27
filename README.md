@@ -41,14 +41,20 @@
 
 ## Instalar
 
-**Linux**
+**Linux y macOS**, en la Terminal (el mismo comando actualiza):
+
+    curl -fsSL https://sbuffose.github.io/better-wifi/instalar.sh | bash
+
+No usa sudo y necesita Python 3.11 o posterior. Para quitarla, agrega `-s quitar` al final.
+[Ver el script](docs/instalar.sh). En macOS es experimental: arma la app en tu Mac.
+
+**Linux, desde el código**
 
     sudo pacman -S pyside6     # o el PySide6 de tu distribución
     git clone https://github.com/sbuffose/better-wifi && cd better-wifi
     ./install.sh               # ./install.sh quitar para desinstalar
 
-**macOS (experimental):** todavía no hay descarga, pero se puede armar en tu Mac con Python 3.11 o
-posterior (`brew install python@3.13`):
+**macOS, desde el código (experimental)**, con Python 3.11 o posterior (`brew install python@3.13`):
 
     git clone https://github.com/sbuffose/better-wifi && cd better-wifi
     ./packaging/mac.sh         # ./packaging/mac.sh quitar para desinstalar

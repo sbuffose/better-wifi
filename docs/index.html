@@ -43,6 +43,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{text-align:left;padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:500}
 pre{background:var(--ink);color:#f5f5f5;border-radius:14px;padding:24px;overflow-x:auto;font:14px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace}
+.note{color:var(--muted);font-size:14px;margin:14px 0 30px}
 footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
 @media(max-width:620px){nav ul li:not(:last-child){display:none}section{padding-top:72px}}
 </style>
@@ -68,7 +69,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;col
   <h1>Tu mejor red,<br>sin pensarlo.</h1>
   <p>Elige la mejor de tus redes wifi, te dice en palabras simples cómo está tu conexión y te cuida en redes públicas.</p>
   <div class="cta">
-    <a class="btn dark" href="#instalar">Instalar en Linux</a>
+    <a class="btn dark" href="#instalar">Instalar</a>
     <a class="btn" href="https://github.com/sbuffose/better-wifi">Ver el código</a>
   </div>
 </header>
@@ -102,15 +103,13 @@ footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;col
 
 <section id="instalar">
   <h2>Instalar</h2>
-  <p class="lead">Hoy está probado en un equipo con Linux. Para Arch:</p>
-  <pre>sudo pacman -S pyside6
-git clone https://github.com/sbuffose/better-wifi
-cd better-wifi
-./install.sh</pre>
+  <p class="lead">En Linux o en una Mac, copia esta línea en la Terminal. El mismo comando la actualiza.</p>
+  <pre>curl -fsSL https://sbuffose.github.io/better-wifi/instalar.sh | bash</pre>
+  <p class="note">No usa sudo. Necesita Python 3.11 o posterior y descarga varios cientos de MB la primera vez. <a href="instalar.sh">Ver qué hace el instalador</a>. Para quitarla, agrega <code>-s quitar</code> al final.</p>
   <table>
     <tr><th>Sistema</th><th>Estado</th></tr>
-    <tr><td>Linux (NetworkManager)</td><td class="up">Probado en un equipo</td></tr>
-    <tr><td>macOS</td><td>Experimental, sin probar. Se arma en tu Mac: <a href="https://github.com/sbuffose/better-wifi#instalar">instrucciones</a>.</td></tr>
+    <tr><td>Linux (NetworkManager y systemd)</td><td class="up">Probado en un equipo</td></tr>
+    <tr><td>macOS</td><td>Experimental, sin probar. El instalador arma la app en tu Mac.</td></tr>
     <tr><td>Windows</td><td>Experimental, sin probar. Todavía sin aplicación para descargar.</td></tr>
   </table>
 </section>
