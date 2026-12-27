@@ -1,10 +1,13 @@
 import os
+import sys
 import tempfile
 import time
 import tomllib
+import types
 import unittest
+from unittest import mock
 
-from betterwifi import benchmark, config, engine, nearby, public, rating, stability
+from betterwifi import benchmark, cli, config, engine, nearby, public, rating, stability
 from betterwifi import linux as system_module
 from betterwifi.linux import split_terse
 
@@ -175,6 +178,14 @@ class Rules(unittest.TestCase):
         public.trust(self.state, system, "Aero")
         self.assertEqual(system.props[("Aero", "auto")], "yes")
         self.assertIsNone(public.check(CFG, self.state, system))
+
+    def test_autostart_option_is_accepted(self):
+        opened = []
+        fake = types.SimpleNamespace(main=lambda: opened.append(True) or 0)
+        with mock.patch.dict("sys.modules", {"betterwifi.ui": fake}), \
+                mock.patch.object(sys.modules["betterwifi"], "ui", fake, create=True):
+            self.assertEqual(cli.main(["interfaz", "--oculta"]), 0)
+        self.assertTrue(opened)
 
     def test_config_round_trip_and_escaping(self):
         cfg = dict(config.DEFAULTS, redes=[{"nombre": 'Café "5G": \\x', "senal_minima": 50}])

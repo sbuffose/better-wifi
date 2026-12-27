@@ -30,7 +30,9 @@ def main(argv=None):
                        ("interfaz", "abre la app"), ("confiar", "la red actual es de confianza"),
                        ("publica", "la red actual es pública"),
                        ("reunion", "prueba si la red alcanza para una videollamada")]:
-        sub.add_parser(name, help=text)
+        command = sub.add_parser(name, help=text)
+        if name == "interfaz":  # la usa el arranque automático; la lee ui.main
+            command.add_argument("--oculta", action="store_true", help="solo el ícono en la barra")
     sub.add_parser("modo", help="cambia el modo").add_argument("nombre", choices=engine.MODES)
     args = parser.parse_args(argv)
 
