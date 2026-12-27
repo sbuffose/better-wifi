@@ -13,6 +13,7 @@ from .system import System
 
 LABELS = {"normal": ("auto", "Automático"), "reunion": ("video", "Reunión"),
           "gaming": ("game", "Juegos"), "descarga": ("download", "Descargar")}
+IDLE_EVERY = 60  # segundos entre actualizaciones cuando la ventana no está en uso
 USES = {"Videollamadas": "video", "Películas": "movie", "Juegos": "game", "Descargas": "download"}
 TRAY = {"#0a7d3f": "#3ddc84", "#b45309": "#f5a524", "#d1242f": "#ff5c66"}  # sobre barra oscura
 GREEN, YELLOW, RED, GREY = "#0a7d3f", "#b45309", "#d1242f", "#8f8f8f"
@@ -167,6 +168,7 @@ class Window(W.QWidget):
         super().__init__()
         self.system, self.busy, self.data, self.best = System(), False, {}, None
         self.scanned, self.sampled, self.signal = 0, 0, stability.Signal()
+        self.refreshed = 0
         self.cards, self.layouts, self.listed = [], [], None
         self.was_compact = False
         self.seen = {}
@@ -205,7 +207,7 @@ class Window(W.QWidget):
             rules.start(300_000)
         threading.Thread(target=self.watch_calls, daemon=True).start()
         timer = QtCore.QTimer(self)
-        timer.timeout.connect(self.refresh)
+        timer.timeout.connect(self.refresh_if_due)
         timer.start(5_000)
         self.refresh()
 
@@ -529,11 +531,14 @@ class Window(W.QWidget):
         if self.busy:
             return False
         self.busy = True
+        self.refreshed = time.time()
         if message:
             self.title.setText(message)
             self.advice.setText("Un momento, por favor")
-        # escanear puede dar un pico de demora: como mucho una vez por minuto y con la ventana abierta
-        rescan = self.isVisible() and time.time() - self.scanned > 60
+        # escanear puede dar un pico de demora: al arrancar o al pedirlo, y si no como mucho una
+        # vez por minuto, con la ventana en uso y fuera de una reunión
+        rescan = not self.scanned or (self.isActiveWindow() and time.time() - self.scanned > 60
+                                      and self.data.get("mode") != "reunion")
         if rescan:
             self.scanned = time.time()
 
@@ -551,7 +556,7 @@ class Window(W.QWidget):
                     config.save_state(state)
                     name = self.system.active()
                     saved = self.system.saved()
-                    signals = self.system.signals(rescan=rescan or not self.scanned)
+                    signals = self.system.signals(rescan=rescan)
                     result = dict(
                         cfg=cfg, state=state, name=name, why=why, signals=signals, ssids=saved,
                         signal=signals.get(saved.get(name, name), 0),
@@ -570,6 +575,17 @@ class Window(W.QWidget):
 
     def refresh(self):
         self.work()
+
+    def refresh_if_due(self):
+        """Cada actualización lanza varios comandos: seguido solo si la ventana está en uso."""
+        if self.isActiveWindow() or time.time() - self.refreshed >= IDLE_EVERY:
+            self.refresh()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if (event.type() == QtCore.QEvent.Type.ActivationChange and self.isActiveWindow()
+                and time.time() - self.refreshed > 5):
+            self.refresh()  # al volver a la ventana, datos al día
 
     def tick(self, cfg, state):
         cli.notify_new_place(state, self.system)
