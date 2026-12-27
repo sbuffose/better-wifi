@@ -1,7 +1,9 @@
 """Lectura de salidas de Windows y macOS con ejemplos; no reemplaza probar en esos sistemas."""
+import types
 import unittest
+from unittest import mock
 
-from betterwifi import macos, windows
+from betterwifi import macos, system, windows
 from betterwifi.system import parse_ping
 
 
@@ -28,6 +30,11 @@ class Platforms(unittest.TestCase):
         self.assertEqual(macos.parse_hardware_ports("Hardware Port: Wi-Fi\nDevice: en1\n"), "en1")
         self.assertEqual(macos.parse_preferred("Preferred networks on en0:\n\tCasa\n"), ["Casa"])
         self.assertEqual(macos.percent(-60), 80)
+
+    def test_instance_name_without_getuid(self):
+        with mock.patch.object(system, "os", types.SimpleNamespace()), \
+                mock.patch.object(system.getpass, "getuser", return_value="ana"):
+            self.assertEqual(system.instance_name(), "better-wifi-ana")
 
     def test_ping_formats(self):
         self.assertEqual(parse_ping("rtt min/avg/max/mdev = 1.0/3.5/9.0/1.0 ms"), 3.5)

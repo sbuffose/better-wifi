@@ -1,4 +1,5 @@
 """Lo que es igual en todos los sistemas, y la elección del backend."""
+import getpass
 import json
 import os
 import re
@@ -20,6 +21,12 @@ def run(*args, timeout=40, stdin=None):
     except (OSError, subprocess.TimeoutExpired):
         return False, ""
     return p.returncode == 0, p.stdout.strip()
+
+
+def instance_name():
+    """Nombre único por usuario para no abrir la app dos veces. Windows no tiene getuid."""
+    user = os.getuid() if hasattr(os, "getuid") else getpass.getuser()
+    return f"better-wifi-{user}"
 
 
 class Base:

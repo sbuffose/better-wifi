@@ -1,5 +1,4 @@
 """Ventana e ícono en la barra (PySide6)."""
-import os
 import sys
 import threading
 import time
@@ -8,7 +7,8 @@ from pathlib import Path
 from PySide6 import QtCore, QtGui, QtWidgets as W
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import autostart, benchmark, cli, config, engine, icons, meeting, nearby, public, rating, stability
+from . import (autostart, benchmark, cli, config, engine, icons, meeting, nearby, public, rating,
+               stability, system)
 from .system import System
 
 LABELS = {"normal": ("auto", "Automático"), "reunion": ("video", "Reunión"),
@@ -999,7 +999,7 @@ def main():
     app.setApplicationName("better-wifi")
     app.setQuitOnLastWindowClosed(False)
     # una sola app abierta: un segundo arranque solo muestra la que ya está
-    channel = f"better-wifi-{os.getuid()}"
+    channel = system.instance_name()
     socket = QLocalSocket()
     socket.connectToServer(channel)
     if socket.waitForConnected(500):
