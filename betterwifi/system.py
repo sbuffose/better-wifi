@@ -88,10 +88,18 @@ class Base:
         ok, out = run("ping", *self.ping_args(), "1.1.1.1")
         return parse_ping(out)
 
+    def quality(self):
+        """(pérdida %, latencia ms) de este momento; None en lo que no se pudo."""
+        ok, out = run("ping", *self.ping_args(), "1.1.1.1")
+        return parse_loss(out), parse_ping(out)
+
     def measure(self):
         """(bajada Mbit/s, subida Mbit/s, latencia ms); None en lo que no se pudo."""
         latency = self.ping()
+        return (*self.speeds(), latency)
 
+    def speeds(self):
+        """(bajada, subida) en Mbit/s. Transfiere unos 7 MB."""
         def curl(*args):
             ok, out = run("curl", *self.bind(), "-s", "-o", os.devnull, "-m", "15", *args)
             code, speed = (out.split() + ["", "0"])[:2]
@@ -105,7 +113,7 @@ class Base:
         up = curl("-w", "%{http_code} %{speed_upload}", "--data-binary", f"@{payload.name}",
                   "https://speed.cloudflare.com/__up")
         os.unlink(payload.name)
-        return down, up, latency
+        return down, up
 
 
 def parse_ping(out):
@@ -115,6 +123,12 @@ def parse_ping(out):
         return float(summary.group(1))
     times = [float(t) for t in re.findall(r"(?:time|tiempo)[=<] ?(\d+) ?ms", out, re.I)]  # Windows
     return round(sum(times[:10]) / len(times[:10]), 1) if times else None
+
+
+def parse_loss(out):
+    """Porcentaje perdido de la salida de ping, en cualquier idioma."""
+    found = re.search(r"(\d+(?:[.,]\d+)?) ?%", out)
+    return float(found.group(1).replace(",", ".")) if found else None
 
 
 def System():

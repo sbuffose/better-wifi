@@ -24,6 +24,12 @@ def activities(m):
             ("⬇️", "Descargas", _level(down, 50, 10))]
 
 
+def stability(loss, latency):
+    """Nivel según la pérdida de datos (%) y la demora (ms) de este momento."""
+    levels = [_level(loss, 1, 3, True), _level(latency, 60, 150, True)]
+    return min((v for v in levels if v is not SIN_DATO), default=SIN_DATO)
+
+
 def overall(m, signal, enough=50):
     """Nivel general de la conexión; la señal actual puede bajarlo."""
     levels = [level for _, _, level in activities(m or {})]

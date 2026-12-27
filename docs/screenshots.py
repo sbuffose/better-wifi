@@ -14,7 +14,7 @@ os.environ["XDG_CONFIG_HOME"] = os.environ["XDG_STATE_HOME"] = tempfile.mkdtemp(
 
 from PySide6 import QtCore, QtGui, QtWidgets  # noqa: E402
 
-from betterwifi import config, icons, ui  # noqa: E402
+from betterwifi import config, icons, rating, ui  # noqa: E402
 from betterwifi.system import Base  # noqa: E402
 
 NETWORKS = {"Casa 5G": (78, "5 GHz · canal 44", 182, 74, 6),
@@ -39,6 +39,8 @@ config.save(cfg)
 state = config.load_state()
 state["medidas"] = {n: {"bajada": v[2], "subida": v[3], "latencia": v[4], "hora": time.time()}
                     for n, v in NETWORKS.items()}
+state["reunion"] = {"red": "Casa 5G", "hora": time.time(), "nivel": rating.BIEN,
+                    "titulo": "Lista para la reunión, con video en HD", "texto": ""}
 config.save_state(state)
 
 ui.System = Demo

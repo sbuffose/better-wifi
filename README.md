@@ -60,6 +60,9 @@ código puede no concederse. En Windows 11 puede hacer falta activar la ubicaci�
 ## Qué hace
 
 - Pasa a una red preferida cuando conviene (cada 5 minutos, sin cortar descargas en curso).
+- Antes de una reunión: al elegir el modo Reunión (o con `better-wifi reunion`) prueba si la red
+  alcanza para video en HD y, si no, sugiere otra de tus redes.
+- Durante la llamada: con la app abierta, avisa si la red falla cerca de un minuto. No cambia sola.
 - Modos: Automático, Reunión (no cambia de red), Juegos (menor demora) y Descargar (más velocidad).
 - Compara tus redes y tu país (mediana de Speedtest/Ookla, marzo de 2026, vía Wikipedia).
 - En redes abiertas o con portal: aviso, sin reconexión automática y VPN (Cloudflare WARP, si

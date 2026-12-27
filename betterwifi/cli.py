@@ -1,6 +1,6 @@
 import argparse
 
-from . import config, engine, nearby, public
+from . import config, engine, meeting, nearby, public
 from .system import System
 
 
@@ -28,7 +28,8 @@ def main(argv=None):
     for name, text in [("configurar", "propone tus redes"), ("estado", "muestra la situación"),
                        ("tick", "aplica las reglas una vez"), ("medir", "compara tus redes"),
                        ("interfaz", "abre la app"), ("confiar", "la red actual es de confianza"),
-                       ("publica", "la red actual es pública")]:
+                       ("publica", "la red actual es pública"),
+                       ("reunion", "prueba si la red alcanza para una videollamada")]:
         sub.add_parser(name, help=text)
     sub.add_parser("modo", help="cambia el modo").add_argument("nombre", choices=engine.MODES)
     args = parser.parse_args(argv)
@@ -56,6 +57,11 @@ def main(argv=None):
             engine.tick(cfg, state, system)
         elif args.cmd == "medir":
             engine.measure_all(cfg, state, system)
+        elif args.cmd == "reunion":
+            result = state["reunion"] = meeting.check(cfg, state, system)
+            print(result["titulo"])
+            if result["texto"]:
+                print(result["texto"])
         elif args.cmd == "modo":
             engine.set_mode(cfg, state, system, args.nombre)
         elif system.active():

@@ -8,7 +8,7 @@ from pathlib import Path
 from PySide6 import QtCore, QtGui, QtWidgets as W
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import autostart, benchmark, cli, config, engine, icons, nearby, public, rating, stability
+from . import autostart, benchmark, cli, config, engine, icons, meeting, nearby, public, rating, stability
 from .system import System
 
 LABELS = {"normal": ("auto", "Automático"), "reunion": ("video", "Reunión"),
@@ -203,6 +203,7 @@ class Window(W.QWidget):
             rules = QtCore.QTimer(self)
             rules.timeout.connect(lambda: self.work(self.tick))
             rules.start(300_000)
+        threading.Thread(target=self.watch_calls, daemon=True).start()
         timer = QtCore.QTimer(self)
         timer.timeout.connect(self.refresh)
         timer.start(5_000)
@@ -278,6 +279,8 @@ class Window(W.QWidget):
         status.addWidget(self.advice)
         self.level_line = label("", 14, GREY)
         status.addWidget(self.level_line)
+        self.meeting_line = label("", 14, GREY)
+        status.addWidget(self.meeting_line)
         status.addLayout(row(self.switch_button, None))
         status.addStretch()
         self.top.addLayout(status, 3)
@@ -612,6 +615,14 @@ class Window(W.QWidget):
         if country:
             self.level_line.setText(country[0] + ".")
 
+        checked = state.get("reunion") or {}
+        fresh = bool(name) and checked.get("red") == name and now - checked.get("hora", 0) < 3600
+        self.meeting_line.setVisible(fresh)
+        if fresh:
+            self.meeting_line.setText(f"Reunión ({self.clock(checked['hora'])}): "
+                                      f"{checked['titulo']}. {checked['texto']}".strip())
+            self.meeting_line.setStyleSheet(f"font-size:14px;color:{LEVELS[checked['nivel']][0]}")
+
         self.banner.setVisible(bool(why) or data["vpn"] == "conectada")
         self.why.setText(f"Motivo: {why}. Evita entrar al banco o escribir claves aquí."
                          if why else "La VPN está activa.")
@@ -903,7 +914,32 @@ class Window(W.QWidget):
             QtCore.QTimer.singleShot(500, self.save_networks)
 
     def choose_mode(self, mode):
+        if mode == "reunion":
+            return self.prepare_meeting()
         self.work(lambda c, s: engine.set_mode(c, s, self.system, mode), "Cambiando de modo…")
+
+    def prepare_meeting(self):
+        def action(cfg, state):
+            engine.set_mode(cfg, state, self.system, "reunion")
+            result = state["reunion"] = meeting.check(cfg, state, self.system)
+            self.system.notify(result["titulo"], result["texto"])
+
+        self.work(action, "Probando la red para tu reunión…")
+
+    def watch_calls(self):
+        """Hilo aparte: el temporizador de 5 minutos es lento para una llamada."""
+        watch = meeting.Watch(self.system)
+        while True:
+            try:
+                found = watch.step()
+                if found:
+                    with config.locked():
+                        cfg, state = config.load(), config.load_state()
+                        meeting.warn(cfg, state, self.system, watch.name, *found)
+                        config.save_state(state)
+            except Exception as error:  # un fallo puntual no debe apagar el control
+                print("control de reunión:", error, file=sys.stderr)
+            time.sleep(meeting.EVERY)
 
     def measure(self):
         self.work(lambda c, s: engine.measure_all(c, s, self.system), "Revisando tus redes…")
