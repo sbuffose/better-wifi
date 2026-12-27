@@ -82,6 +82,14 @@ En Windows 11 puede hacer falta activar la ubicación.
 - En redes abiertas o con portal: aviso, sin reconexión automática y VPN (Cloudflare WARP, si
   está instalada). Nunca se conecta sola a una red abierta.
 
+## Consumo
+
+Medido en un equipo con Linux, 76 minutos casi siempre en segundo plano (diciembre de 2026):
+
+| CPU | Memoria | Disco |
+|---|---|---|
+| 0,7% de un núcleo | unos 75 MB | unos 690 MB, casi todo PySide6 |
+
 ## Limitaciones en Windows y macOS
 
 - macOS no desactiva la reconexión ni cambia el identificador al entrar en una red pública, y
