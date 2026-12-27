@@ -47,15 +47,23 @@
     git clone https://github.com/sbuffose/better-wifi && cd better-wifi
     ./install.sh               # ./install.sh quitar para desinstalar
 
-**Windows y macOS:** todavía no hay aplicaciones para descargar. Se puede probar desde el
-código con Python 3.11 o posterior:
+**macOS (experimental):** todavía no hay descarga, pero se puede armar en tu Mac con Python 3.11 o
+posterior (`brew install python@3.13`):
+
+    git clone https://github.com/sbuffose/better-wifi && cd better-wifi
+    ./packaging/mac.sh         # ./packaging/mac.sh quitar para desinstalar
+
+Pide permiso de ubicación para ver los nombres de las redes. Empieza sin cambiar de red sola; se
+activa en Detalles avanzados → Ajustes.
+
+**Windows (experimental):** todavía no hay descarga. Se puede probar desde el código con
+Python 3.11 o posterior:
 
     git clone https://github.com/sbuffose/better-wifi && cd better-wifi
     pip install .
     better-wifi interfaz
 
-En macOS los nombres de las redes requieren permiso de ubicación, que al ejecutar desde el
-código puede no concederse. En Windows 11 puede hacer falta activar la ubicación.
+En Windows 11 puede hacer falta activar la ubicación.
 
 ## Qué hace
 

@@ -1,7 +1,10 @@
 # pyinstaller packaging/better-wifi.spec
 import sys
+from pathlib import Path
 
-a = Analysis(["app.py"], pathex=[".."], datas=[("../betterwifi/assets", "betterwifi/assets")])
+root = str(Path(SPECPATH).parent)  # no depende de la carpeta actual
+
+a = Analysis(["app.py"], pathex=[root], datas=[("../betterwifi/assets", "betterwifi/assets")])
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, exclude_binaries=True, name="better-wifi", console=False)
 files = COLLECT(exe, a.binaries, a.datas, name="better-wifi")

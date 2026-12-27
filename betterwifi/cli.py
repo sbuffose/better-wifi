@@ -1,7 +1,7 @@
 import argparse
 
 from . import config, engine, meeting, nearby, public
-from .system import System
+from .system import MAC, System
 
 
 def setup(cfg, system, state):
@@ -10,6 +10,8 @@ def setup(cfg, system, state):
     found = [(visible[ssid], name) for name, ssid in system.saved().items()
              if ssid in visible and not system.is_open(name)]
     cfg["redes"] = [{"nombre": n, "senal_minima": 55} for _, n in sorted(found, reverse=True)]
+    if MAC:  # sin probar: que no cambie de red sola hasta que la persona lo active
+        cfg["auto"] = False
 
 
 def notify_new_place(state, system):
